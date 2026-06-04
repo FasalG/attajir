@@ -1,0 +1,43 @@
+<section id="destinations" class="section destinations">
+  <div class="container">
+    <header class="section-head text-center">
+      <span class="eyebrow mx-auto" appReveal>Where We Take You</span>
+      <h2 class="section-title mx-auto" appReveal [revealDelay]="60">
+        Popular destinations our travellers love
+      </h2>
+      <p class="section-lead mx-auto" appReveal [revealDelay]="120">
+        From spiritual journeys to tropical escapes, we craft trips to the world’s most
+        beautiful places. Tell us your dream destination — we’ll take care of the rest.
+      </p>
+    </header>
+
+    <div class="dest-grid">
+      @for (dest of destinations; track dest.name; let i = $index) {
+        <article class="dest-card" appReveal="zoom" [revealDelay]="i * 70">
+          <img [src]="dest.image" [alt]="dest.name + ', ' + dest.region"
+               width="900" height="600" loading="lazy" decoding="async" />
+          <div class="dest-overlay"></div>
+          @if (dest.badge) {
+            <span class="dest-badge">{{ dest.badge }}</span>
+          }
+          <div class="dest-body">
+            <span class="dest-region">📍 {{ dest.region }}</span>
+            <h3>{{ dest.name }}</h3>
+            <a class="dest-cta" href="#contact">
+              Plan this trip
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+
+    <div class="dest-foot text-center" appReveal>
+      <p>Don’t see your destination? We plan custom tours anywhere in the world.</p>
+      <a class="btn btn--primary" href="#contact">Request a Custom Tour</a>
+    </div>
+  </div>
+</section>

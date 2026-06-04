@@ -1,0 +1,65 @@
+<section id="about" class="section about">
+  <div class="container about-grid">
+    <!-- Visual -->
+    <div class="about-visual" appReveal="left">
+      <img
+        class="about-img about-img--main"
+        src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=800&q=80"
+        alt="Travellers exploring a scenic destination with At-Tajir Holidays"
+        width="800" height="1000" loading="lazy" decoding="async" />
+      <img
+        class="about-img about-img--sub float"
+        src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=600&q=80"
+        alt="Winding coastal road on a holiday journey"
+        width="600" height="400" loading="lazy" decoding="async" />
+
+      <div class="about-badge float-slow" aria-hidden="true">
+        <span class="about-badge-num">10+</span>
+        <span class="about-badge-text">Years of trusted service</span>
+      </div>
+    </div>
+
+    <!-- Copy -->
+    <div class="about-copy">
+      <span class="eyebrow" appReveal>About Us</span>
+      <h2 class="section-title" appReveal [revealDelay]="60">
+        Your trusted travel partner for unforgettable journeys
+      </h2>
+      <p class="section-lead" appReveal [revealDelay]="120">
+        Founded with a passion for travel and customer satisfaction, At-Tajir Holidays
+        specialises in seamless travel experiences for individuals, families, corporate
+        travellers and groups. From holiday packages and visa assistance to flights, hotels
+        and Umrah services — we handle every detail with care and precision.
+      </p>
+
+      <ul class="about-list">
+        @for (item of highlights; track item; let i = $index) {
+          <li appReveal [revealDelay]="160 + i * 70">
+            <span class="tick" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.4"
+                      stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            {{ item }}
+          </li>
+        }
+      </ul>
+
+      <div class="mv-grid">
+        <article class="mv-card card" appReveal [revealDelay]="120">
+          <span class="mv-icon" aria-hidden="true">🎯</span>
+          <h3>Our Mission</h3>
+          <p>To make travel simple, affordable and memorable while delivering exceptional
+            customer service and value at every step of the journey.</p>
+        </article>
+        <article class="mv-card card" appReveal [revealDelay]="200">
+          <span class="mv-icon" aria-hidden="true">🚀</span>
+          <h3>Our Vision</h3>
+          <p>To become a globally trusted travel brand known for reliability, innovation
+            and outstanding travel experiences.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

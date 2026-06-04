@@ -1,0 +1,182 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: clamp(36px, 5vw, 70px);
+  align-items: start;
+}
+
+/* ---- Info ---- */
+.contact-info .section-lead { margin-bottom: 30px; }
+
+.contact-list {
+  display: grid;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+.contact-list li { display: flex; gap: 14px; align-items: flex-start; }
+.ci-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 13px;
+  background: var(--c-sky);
+  font-size: 1.25rem;
+}
+.contact-list small {
+  display: block;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--c-muted);
+  margin-bottom: 2px;
+}
+.contact-list a {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 600;
+  color: var(--c-ink);
+  transition: color .25s ease;
+}
+.contact-list a:hover { color: var(--c-primary); }
+
+.addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.address-card {
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-line);
+}
+.addr-flag { font-size: 1.5rem; }
+.address-card strong {
+  display: block;
+  font-family: var(--font-head);
+  color: var(--c-ink);
+  margin: 6px 0 8px;
+}
+.address-card address {
+  font-style: normal;
+  font-size: .9rem;
+  color: var(--c-muted);
+  line-height: 1.6;
+}
+.address-card address span { display: block; }
+
+.map-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .86rem;
+  color: var(--c-primary);
+  transition: color .25s ease, gap .25s ease;
+}
+.map-link svg { width: 16px; height: 16px; }
+.map-link:hover { color: var(--c-gold-600); gap: 9px; }
+
+/* ---- Form ---- */
+.contact-form { padding: clamp(26px, 4vw, 40px); }
+.contact-form h3 { font-size: 1.4rem; }
+.form-sub { color: var(--c-muted); font-size: .92rem; margin: 6px 0 22px; }
+
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 500;
+  font-size: .88rem;
+  color: var(--c-ink);
+  margin-bottom: 7px;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1.6px solid var(--c-line);
+  border-radius: var(--radius-sm);
+  background: var(--c-bg-soft);
+  color: var(--c-ink);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.field input::placeholder,
+.field textarea::placeholder { color: #9fb0c0; }
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--c-primary);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(15, 95, 166, .12);
+}
+.field textarea { resize: vertical; min-height: 110px; }
+.field .invalid { border-color: #e2574c; background: #fdf2f1; }
+
+.form-btn { width: 100%; margin-top: 8px; }
+
+.form-success {
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: var(--radius-sm);
+  background: #eafaf1;
+  border: 1px solid #b6e7cb;
+  color: #1c7a48;
+  font-size: .9rem;
+  animation: fade-up .4s ease;
+}
+
+/* ---- Embedded maps ---- */
+.maps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: clamp(44px, 6vw, 72px);
+}
+.map-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--c-line);
+}
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 300px;
+  border: 0;
+  filter: grayscale(.15);
+  transition: filter .4s ease;
+}
+.map-frame:hover iframe { filter: grayscale(0); }
+.map-frame figcaption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .9rem;
+  color: var(--c-ink);
+  box-shadow: var(--shadow-sm);
+}
+.map-frame figcaption .addr-flag { font-size: 1.1rem; }
+
+@media (max-width: 880px) {
+  .contact-grid { grid-template-columns: 1fr; }
+  .maps-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .addresses { grid-template-columns: 1fr; }
+}

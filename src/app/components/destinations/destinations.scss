@@ -1,0 +1,100 @@
+.section-head { margin-bottom: clamp(40px, 5vw, 64px); }
+
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.dest-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 380px;
+  box-shadow: var(--shadow-sm);
+  isolation: isolate;
+}
+.dest-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  z-index: -2;
+}
+.dest-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 32, 58, 0) 30%, rgba(7, 32, 58, .9) 100%);
+  z-index: -1;
+}
+.dest-card:hover img { transform: scale(1.1); }
+
+.dest-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--grad-gold);
+  color: var(--c-deep);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: .76rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  box-shadow: var(--shadow-sm);
+}
+
+.dest-body {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px;
+  color: #fff;
+}
+.dest-region {
+  font-size: .82rem;
+  color: rgba(233, 244, 253, .85);
+  font-weight: 500;
+}
+.dest-body h3 {
+  color: #fff;
+  font-size: 1.42rem;
+  margin-top: 4px;
+}
+.dest-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .92rem;
+  color: var(--c-gold-200);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(8px);
+  transition: max-height .4s ease, opacity .4s ease, transform .4s ease;
+}
+.dest-cta svg { width: 16px; height: 16px; }
+.dest-card:hover .dest-cta {
+  max-height: 40px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dest-foot {
+  margin-top: 52px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.dest-foot p { color: var(--c-muted); font-size: 1.04rem; }
+
+@media (max-width: 900px) { .dest-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .dest-grid { grid-template-columns: 1fr; }
+  .dest-cta { max-height: 40px; opacity: 1; transform: none; } /* always visible on touch */
+}

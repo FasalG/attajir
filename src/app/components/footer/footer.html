@@ -1,0 +1,55 @@
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#home" aria-label="At-Tajir Holidays home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M2 16.5 21.5 4l-5 13.5-3.5-4.5-3 4-2-1.5z" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">At-Tajir <strong>Holidays</strong></span>
+      </a>
+      <p class="footer-tag">{{ company.tagline }}.</p>
+      <p class="footer-about">
+        Your trusted travel partner for holidays, flights, hotels, visas and Umrah journeys —
+        serving travellers across Kerala, India and Saudi Arabia.
+      </p>
+    </div>
+
+    <nav class="footer-col" aria-label="Quick links">
+      <h4>Quick Links</h4>
+      <ul>
+        @for (link of quickLinks; track link.href) {
+          <li><a [href]="link.href">{{ link.label }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h4>Our Services</h4>
+      <ul>
+        @for (service of topServices; track service) {
+          <li><a href="#services">{{ service }}</a></li>
+        }
+      </ul>
+    </div>
+
+    <div class="footer-col footer-contact">
+      <h4>Get In Touch</h4>
+      <ul>
+        <li><a [href]="'tel:' + company.phoneINHref">📞 {{ company.phoneIN }}</a></li>
+        <li><a [href]="'tel:' + company.phoneSAHref">📞 {{ company.phoneSA }}</a></li>
+        <li><a [href]="'mailto:' + company.email">✉️ {{ company.email }}</a></li>
+        <li><a [href]="company.websiteUrl" target="_blank" rel="noopener">🌐 {{ company.website }}</a></li>
+      </ul>
+      <a class="btn btn--gold footer-cta" href="#contact">Plan My Trip</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© {{ year }} At-Tajir Holidays. All rights reserved.</p>
+      <p class="credit">Your Journey, Our Responsibility.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,34 @@
+<section id="why" class="section section--deep why">
+  <div class="why-bg" aria-hidden="true"></div>
+  <div class="container why-inner">
+    <header class="section-head text-center">
+      <span class="eyebrow mx-auto" appReveal>Why Choose Us</span>
+      <h2 class="section-title mx-auto" appReveal [revealDelay]="60">
+        Travel with confidence and peace of mind
+      </h2>
+      <p class="section-lead mx-auto" appReveal [revealDelay]="120">
+        We combine professional expertise, personalised service and genuine care to make
+        every journey effortless from the first enquiry to your safe return home.
+      </p>
+    </header>
+
+    <div class="reasons-grid">
+      @for (reason of reasons; track reason.title; let i = $index) {
+        <article class="reason" appReveal [revealDelay]="i * 80">
+          <span class="reason-icon" aria-hidden="true">{{ reason.icon }}</span>
+          <h3>{{ reason.title }}</h3>
+          <p>{{ reason.text }}</p>
+        </article>
+      }
+    </div>
+
+    <dl class="stats-strip" appReveal="zoom">
+      @for (stat of stats; track stat.label) {
+        <div class="stat">
+          <dt>{{ stat.value }}</dt>
+          <dd>{{ stat.label }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</section>

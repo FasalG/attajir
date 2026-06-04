@@ -1,0 +1,28 @@
+<section class="section section--soft testimonials" aria-label="Customer testimonials">
+  <div class="container">
+    <header class="section-head text-center">
+      <span class="eyebrow mx-auto" appReveal>Traveller Stories</span>
+      <h2 class="section-title mx-auto" appReveal [revealDelay]="60">
+        Loved by travellers across the world
+      </h2>
+    </header>
+
+    <div class="testi-grid">
+      @for (item of testimonials; track item.name; let i = $index) {
+        <figure class="testi-card card" appReveal [revealDelay]="i * 90">
+          <span class="quote-mark" aria-hidden="true">”</span>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>{{ item.text }}</blockquote>
+          <figcaption class="testi-author">
+            <img [src]="item.avatar" [alt]="item.name"
+                 width="56" height="56" loading="lazy" decoding="async" />
+            <span>
+              <strong>{{ item.name }}</strong>
+              <small>{{ item.place }}</small>
+            </span>
+          </figcaption>
+        </figure>
+      }
+    </div>
+  </div>
+</section>

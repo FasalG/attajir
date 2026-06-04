@@ -1,0 +1,52 @@
+<section id="home" class="hero" aria-label="Welcome">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- decorative floating glyphs -->
+  <span class="orb orb--1 float" aria-hidden="true">✈️</span>
+  <span class="orb orb--2 float-slow" aria-hidden="true">🌍</span>
+  <span class="orb orb--3 float" aria-hidden="true">🧳</span>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <span class="hero-badge" appReveal>
+        <span class="dot"></span> Trusted travel partner · Kerala &amp; Saudi Arabia
+      </span>
+
+      <h1 class="hero-title" appReveal [revealDelay]="80">
+        Explore the world with
+        <span class="gold-text">At-Tajir Holidays</span>
+      </h1>
+
+      <p class="hero-lead" appReveal [revealDelay]="160">
+        Seamless holidays, flights, hotels, visas and Umrah journeys —
+        crafted with care and delivered under one roof.
+        <em>{{ company.tagline }}.</em>
+      </p>
+
+      <div class="hero-actions" appReveal [revealDelay]="240">
+        <a class="btn btn--gold" href="#contact">
+          Plan My Trip
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a class="btn btn--light" href="#services">Our Services</a>
+      </div>
+
+      <dl class="hero-stats" appReveal [revealDelay]="320">
+        @for (stat of stats; track stat.label) {
+          <div class="hero-stat">
+            <dt>{{ stat.value }}</dt>
+            <dd>{{ stat.label }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#about" aria-label="Scroll to discover more">
+    <span></span>
+  </a>
+</section>

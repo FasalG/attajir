@@ -1,0 +1,33 @@
+<header class="site-header" [class.is-scrolled]="scrolled()" [class.is-open]="menuOpen()">
+  <div class="container header-inner">
+    <a class="brand" href="#home" (click)="closeMenu()" aria-label="At-Tajir Holidays home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M2 16.5 21.5 4l-5 13.5-3.5-4.5-3 4-2-1.5z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        At-Tajir <strong>Holidays</strong>
+      </span>
+    </a>
+
+    <nav class="nav" [class.open]="menuOpen()" aria-label="Primary">
+      <ul>
+        @for (link of links; track link.href) {
+          <li><a [href]="link.href" (click)="closeMenu()">{{ link.label }}</a></li>
+        }
+      </ul>
+      <a class="btn btn--gold nav-cta" href="#contact" (click)="closeMenu()">Plan My Trip</a>
+    </nav>
+
+    <button
+      class="burger"
+      type="button"
+      [class.active]="menuOpen()"
+      [attr.aria-expanded]="menuOpen()"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

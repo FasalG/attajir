@@ -1,0 +1,31 @@
+<section id="services" class="section section--soft services">
+  <div class="container">
+    <header class="section-head text-center">
+      <span class="eyebrow mx-auto" appReveal>What We Offer</span>
+      <h2 class="section-title mx-auto" appReveal [revealDelay]="60">
+        End-to-end travel solutions under one roof
+      </h2>
+      <p class="section-lead mx-auto" appReveal [revealDelay]="120">
+        Whatever your journey — a relaxing holiday, a spiritual pilgrimage, a business trip
+        or a dream vacation — we handle every detail with professional expertise.
+      </p>
+    </header>
+
+    <div class="services-grid">
+      @for (service of services; track service.title; let i = $index) {
+        <article class="service-card card" appReveal="zoom" [revealDelay]="i * 60">
+          <span class="service-icon" aria-hidden="true">{{ service.icon }}</span>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.text }}</p>
+          <a class="service-link" href="#contact" aria-label="Enquire about {{ service.title }}">
+            Enquire
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
